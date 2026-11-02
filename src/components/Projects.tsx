@@ -8,9 +8,10 @@ const projects: Project[] = [
     description:
       "A full-stack expense management application for recording daily transactions, organizing spending by category, and reviewing expenses by date.",
     category: "Full-stack application",
-    technologies: ["React", "Vite", "Laravel"],
+    technologies: ["React", "Vite", "Laravel", "MySQL"],
     year: 2026,
     githubUrl: "https://github.com/re-Akuji/expense-tracker",
+    image: "/images/expense-tracker.jpg",
   },
   {
     id: "lost-and-found",
@@ -21,6 +22,7 @@ const projects: Project[] = [
     technologies: ["Node.js", "Express.js", "MySQL"],
     year: 2026,
     githubUrl: "https://github.com/re-Akuji/lost-and-found",
+    image: "/images/lost-and-found.jpg",
   },
 ];
 

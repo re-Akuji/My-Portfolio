@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
+import Navbar from "../components/NavBar";
 
 type NavigationItem = {
   label: string;
@@ -20,19 +21,7 @@ const navigation: NavigationItem[] = [
 export default function Home() {
   return (
     <div className="site-container">
-      <header className="site-header">
-        <Link href="#hero" className="logo">
-          akuji<span>.</span>
-        </Link>
-
-        <nav aria-label="Main Navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </header>
+      <Navbar />
 
       <main>
         <Hero />
