@@ -5,7 +5,7 @@
   --surface: #202722;
   --foreground: #eeefe9;
   --muted: #acb5ad;
-  --accent: #A020F0;
+  --accent: #C6A6E8;
   --line: #364039;
   --page-gutter: max(24px, calc((100% - 1320px) / 2));
   --font-body: "Segoe UI", Arial, Helvetica, sans-serif;
@@ -61,13 +61,14 @@ a:focus-visible {
 .nav-link,
 .eyebrow,
 .section-label,
-.hero-title,
-.section-content h2,
-.project-card h3,
-.action-link,
-.project-list a,
 .site-footer {
   font-family: var(--font-code);
+}
+
+.hero-title,
+.section-content h2 {
+  font-family: var(--font-body);
+  text-wrap: balance;
 }
 
 /* Navigation */
@@ -234,6 +235,110 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/* About */
+
+.about-intro {
+  padding-left: clamp(20px, 3vw, 32px);
+  border-left: 2px solid var(--accent);
+}
+
+.about-intro p {
+  max-width: 65ch;
+  margin: 20px 0 0;
+}
+
+.about-intro .about-lead {
+  margin-top: 0;
+  color: var(--foreground);
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+
+.about-intro strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.about-lead strong {
+  color: var(--accent);
+}
+
+.about-services {
+  margin-top: 48px;
+}
+
+.about-services h3,
+.about-outlook h3 {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-services ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-services li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: baseline;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.about-service-number {
+  color: var(--accent);
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+.about-services h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.about-services p {
+  max-width: none;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-outlook {
+  margin-top: 24px;
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.about-outlook p {
+  max-width: 65ch;
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+
+.about-contact-link {
+  margin-top: 8px;
+  color: var(--accent);
+  line-height: 1.6;
+}
+
+.about-contact-link:hover {
+  color: var(--foreground);
+}
+
 /* Skills */
 
 .skills-list {
@@ -288,74 +393,168 @@ a:focus-visible {
 
 .project-list {
   display: grid;
-  gap: 16px;
-  margin-top: 32px;
+  gap: 28px;
+  margin-top: 48px;
 }
 
 .project-card {
   display: grid;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   min-width: 0;
-  padding: 18px 16px;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
 }
 
-.project-card-header {
+
+/* Visual area */
+
+.project-visual {
+  position: relative;
+  min-height: 350px;
+  background: linear-gradient(
+    135deg,
+    #303a34,
+    #171d19
+  );
+}
+
+.project-visual-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 350px;
+  height: 100%;
+  padding: 32px;
+}
+
+.project-visual-label {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.project-visual-placeholder strong {
+  max-width: 300px;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+.project-screenshot {
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Project information */
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(26px, 4vw, 48px);
+}
+
+.project-meta {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   gap: 16px;
-}
-
-.project-card h3 {
-  min-width: 0;
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
-}
-
-.project-card time {
-  flex-shrink: 0;
-  color: var(--muted);
+  width: 100%;
   font-family: var(--font-code);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.project-card p {
-  max-width: none;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-.project-card a {
-  justify-self: start;
+.project-info h3 {
+  margin: 34px 0 14px;
+  font-family: var(--font-body);
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.project-info p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.project-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 28px 0;
+  list-style: none;
+}
+
+.project-tech-list li {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+.project-info a {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 14px;
+  gap: 8px;
+  margin-top: auto;
+  padding-bottom: 7px;
+  border-bottom: 1px solid currentColor;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.5;
 }
 
-.project-card a:hover,
-.project-card a:focus-visible {
+.project-info a:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-.project-card a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 2px;
+/* Contact */
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 32px 0 0;
+  list-style: none;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.contact-link-arrow {
+  color: var(--accent);
+}
+
+.contact-link[href]:hover,
+.contact-link[href]:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-link[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
 }
 
 /* Footer */
@@ -370,6 +569,29 @@ a:focus-visible {
 }
 
 /* Mobile layout */
+
+@media (max-width: 850px) {
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-visual,
+  .project-visual-placeholder {
+    min-height: 260px;
+  }
+
+  .project-info {
+    gap: 12px;
+  }
+
+  .project-info h3 {
+    margin: 16px 0 0;
+  }
+
+  .project-tech-list {
+    margin: 12px 0;
+  }
+}
 
 @media (max-width: 768px) {
   .site-header nav {
@@ -406,6 +628,15 @@ a:focus-visible {
 }
 
 @media (max-width: 540px) {
+  .about-services li {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px 16px;
+  }
+
+  .about-services li p {
+    grid-column: 2;
+  }
+
   .site-header {
     flex-wrap: wrap;
     gap: 20px;
@@ -428,5 +659,15 @@ a:focus-visible {
   .skill-group {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-link::after {
+    transition: none;
   }
 }

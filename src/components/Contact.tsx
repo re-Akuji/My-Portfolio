@@ -1,5 +1,11 @@
 import SectionLayout from "./SectionLayout";
 
+const contactLinks = [
+  { label: "Email", href: "mailto:garcia.rujmichael@gmail.com" },
+  { label: "Facebook", href: "https://www.facebook.com/ruj.garcia/" },
+  { label: "GitHub", href: "https://github.com/re-Akuji" },
+];
+
 export default function Contact() {
   return (
     <SectionLayout
@@ -8,16 +14,28 @@ export default function Contact() {
       label="CONTACT"
       title="Let's connect."
     >
-      <p>Explore my work and connect with me through Github.</p>
+      <p>
+        Get in touch by email, connect on Facebook, or explore my work on
+        GitHub.
+      </p>
 
-      <a
-        href="https://github.com/re-Akuji"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="action-link"
-      >
-        Visit GitHub ↗
-      </a>
+      <ul className="contact-links">
+        {contactLinks.map(({ label, href }) => (
+          <li key={label}>
+            <a
+              className="contact-link"
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+            >
+              <span>{label}</span>
+              <span className="contact-link-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </SectionLayout>
   );
 }

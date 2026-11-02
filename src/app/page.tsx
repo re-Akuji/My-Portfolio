@@ -11,9 +11,9 @@ type NavigationItem = {
 };
 
 const navigation: NavigationItem[] = [
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <div className="site-container">
       <header className="site-header">
-        <Link href="" className="logo">
+        <Link href="#hero" className="logo">
           akuji<span>.</span>
         </Link>
 
@@ -37,11 +37,11 @@ export default function Home() {
       <main>
         <Hero />
 
-        <Skills />
-
         <Projects />
 
         <About />
+
+        <Skills />
 
         <Contact />
       </main>

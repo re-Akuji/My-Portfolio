@@ -5,10 +5,13 @@ const skillGroups = [
     id: "frontend",
     title: "Frontend",
     skills: [
+      "HTML",
+      "CSS",
       "JavaScript",
       "TypeScript",
       "React",
       "Next.js",
+      "Vite",
       "ESLint",
       "Prettier",
     ],
@@ -29,18 +32,20 @@ const skillGroups = [
   {
     id: "developer-tools",
     title: "Developer tools",
-    skills: ["Git", "GitHub", "VS Code", "Antigravity IDE", "Cursor"],
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Antigravity IDE",
+      "Cursor",
+      "Laragon",
+    ],
   },
 ];
 
 export default function Skills() {
   return (
-    <SectionLayout
-      id="skills"
-      number="01"
-      label="SKILLS"
-      title="Tech Stack"
-    >
+    <SectionLayout id="skills" number="03" label="SKILLS" title="Stack">
       <div className="skills-list">
         {skillGroups.map((group) => (
           <div className="skill-group" key={group.id}>
