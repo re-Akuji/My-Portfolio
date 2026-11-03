@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Skills from "@/components/Skills";
+import Stack from "@/components/Stack";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
@@ -14,7 +14,7 @@ type NavigationItem = {
 const navigation: NavigationItem[] = [
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -30,7 +30,7 @@ export default function Home() {
 
         <About />
 
-        <Skills />
+        <Stack />
 
         <Contact />
       </main>

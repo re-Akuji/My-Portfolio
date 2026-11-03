@@ -11,7 +11,7 @@ type NavigationItem = {
 const navigation: NavigationItem[] = [
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
 

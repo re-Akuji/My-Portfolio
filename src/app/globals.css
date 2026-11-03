@@ -100,6 +100,7 @@ a:focus-visible {
 }
 
 .nav-links {
+  margin-left: 24px;
   display: flex;
   align-items: center;
   gap: 36px;
@@ -143,15 +144,58 @@ a:focus-visible {
   display: none;
 }
 
+@media (min-width: 769px) {
+  .site-container {
+    --sidebar-width: 220px;
+    --page-gutter: max(32px, calc((100% - 1200px) / 2));
+    padding-left: var(--sidebar-width);
+  }
+
+  .site-container > main > section {
+    scroll-margin-top: 24px;
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 40px;
+    padding: 36px 24px;
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .logo {
+    align-self: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 14px 0;
+  }
+
+  .nav-link::after {
+    bottom: 4px;
+  }
+}
+
 /* Hero */
 
 .hero {
-  min-height: 720px;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 88px);
-  padding: 72px var(--page-gutter);
+  gap: clamp(28px, 3vw, 48px);
+  padding: 64px var(--page-gutter);
   border-bottom: 1px solid var(--line);
 }
 
@@ -159,9 +203,9 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: 540px;
+  justify-content: flex-start;
+  gap: 24px;
+  min-width: 0;
 }
 
 .hero-copy .eyebrow {
@@ -179,7 +223,7 @@ a:focus-visible {
 
 .hero-title {
   margin: 0;
-  font-size: clamp(52px, 6.3vw, 96px);
+  font-size: clamp(44px, 5.2vw, 80px);
   line-height: 1.15;
   font-weight: 500;
   letter-spacing: -0.055em;
@@ -231,14 +275,23 @@ a:focus-visible {
 
 .content-section {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 40px;
-  padding: 100px var(--page-gutter);
+  grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+  gap: 32px;
+  padding: 72px var(--page-gutter);
   border-bottom: 1px solid var(--line);
 }
 
+.section-label {
+  margin: 0;
+  padding-top: 8px;
+}
+
+.section-content {
+  min-width: 0;
+}
+
 .section-content h2 {
-  margin: 0 0 30px;
+  margin: 0 0 24px;
   font-size: clamp(28px, 4vw, 52px);
   font-weight: 500;
   line-height: 1.2;
@@ -356,9 +409,9 @@ a:focus-visible {
   color: var(--foreground);
 }
 
-/* Skills */
+/* Stack */
 
-.skills-list {
+.stack-list {
   display: grid;
   gap: 16px;
   margin-top: 32px;
@@ -442,7 +495,7 @@ a:focus-visible {
 .project-list {
   display: grid;
   gap: 28px;
-  margin-top: 48px;
+  margin-top: 32px;
 }
 
 .project-card {
@@ -504,7 +557,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(26px, 4vw, 48px);
+  padding: clamp(24px, 2.5vw, 36px);
 }
 
 .project-meta {
@@ -617,16 +670,27 @@ a:focus-visible {
   color: var(--muted);
 }
 
-/* Mobile layout */
+/* Responsive layout */
 
 @media (max-width: 1100px) {
+  .content-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .section-label {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 1280px) {
   .skill-group {
     grid-template-columns: 1fr;
     gap: 22px;
   }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .project-card {
     grid-template-columns: 1fr;
   }
@@ -646,6 +710,18 @@ a:focus-visible {
 
   .project-tech-list {
     margin: 12px 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero-portrait {
+    width: min(100%, 340px);
+    justify-self: start;
   }
 }
 
@@ -719,20 +795,16 @@ a:focus-visible {
   }
 
   .hero {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 48px;
     padding-top: 56px;
     padding-bottom: 64px;
   }
 
   .hero-copy {
-    min-height: auto;
     gap: 28px;
   }
 
   .hero-portrait {
-    width: min(100%, 340px);
+    justify-self: center;
   }
 
   .content-section {

@@ -49,12 +49,12 @@ const skillGroups = [
   },
 ];
 
-export default function Skills() {
+export default function Stack() {
   return (
-    <SectionLayout id="skills" number="03" label="SKILLS" title="Stack">
+    <SectionLayout id="stack" number="03" label="STACK" title="Stack">
       <p>The languages, frameworks, and tools behind my projects.</p>
 
-      <div className="skills-list">
+      <div className="stack-list">
         {skillGroups.map((group) => (
           <div className="skill-group" key={group.id}>
             <div className="skill-group-heading">

@@ -10,7 +10,7 @@ export default function Hero() {
       label="RUJ MICHAEL GARCIA / PORTFOLIO 2026"
       title={
         <>
-          Building software with <span>PURPOSE.</span>
+          Building softwares with <span>PURPOSE.</span>
         </>
       }
       aside={
