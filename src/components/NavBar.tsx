@@ -1,67 +1,218 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-type NavigationItem = {
-  label: string;
-  href: string;
-};
+const navigation = [
+  { id: "hero", label: "Home", href: "#hero" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "stack", label: "Stack", href: "#stack" },
+  { id: "contact", label: "Contact", href: "#contact" },
+];
 
-const navigation: NavigationItem[] = [
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/re-Akuji",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/ruj.garcia/",
+  },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
-  function closeMenu() {
+  // Update active navigation item while scrolling
+  useEffect(() => {
+    function updateActiveSection() {
+      const threshold = window.innerHeight * 0.35;
+      let current = "hero";
+
+      for (const item of navigation) {
+        const section = document.getElementById(item.id);
+
+        if (
+          section &&
+          section.getBoundingClientRect().top <= threshold
+        ) {
+          current = item.id;
+        }
+      }
+
+      // Ensure the last section activates at page bottom
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        current = "contact";
+      }
+
+      setActiveSection(current);
+    }
+
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
+    window.addEventListener("resize", updateActiveSection);
+
+    updateActiveSection();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
+
+  // Close mobile menu with Escape
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  function handleNavigation(id: string) {
+    setActiveSection(id);
     setIsOpen(false);
   }
 
   return (
-    <header
-      className="site-header"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          closeMenu();
-        }
-      }}
-    >
-      <Link href="#hero" className="logo" onClick={closeMenu}>
-        akuji<span>.</span>
-      </Link>
+    <>
+      {/* Mobile header */}
+      <div className="mobile-topbar">
+        <Link href="#hero" className="mobile-brand">
+          akuji<span>.</span>
+        </Link>
 
-      <button
-        type="button"
-        className="menu-toggle"
-        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={isOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? "Close ×" : "Menu ☰"}
-      </button>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-controls="portfolio-sidebar"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(true)}
+        >
+          Menu ☰
+        </button>
+      </div>
 
-      <nav
-        id="primary-navigation"
-        className={`nav-links ${isOpen ? "is-open" : ""}`}
-        aria-label="Main navigation"
+      {/* Mobile backdrop */}
+      {isOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        id="portfolio-sidebar"
+        className={`portfolio-sidebar ${
+          isOpen ? "is-open" : ""
+        }`}
       >
-        {navigation.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="nav-link"
-            onClick={closeMenu}
+        <div className="sidebar-brand">
+          <div>
+            <Link
+              href="#hero"
+              className="sidebar-logo"
+              onClick={() => handleNavigation("hero")}
+            >
+              akuji<span>.</span>
+            </Link>
+
+            <p>Full-Stack Web Developer</p>
+          </div>
+
+          <button
+            type="button"
+            className="sidebar-close"
+            aria-label="Close navigation"
+            onClick={() => setIsOpen(false)}
           >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+            ×
+          </button>
+        </div>
+
+        <div className="sidebar-scroll">
+          <p className="sidebar-label">MENU</p>
+
+          <nav
+            className="sidebar-nav"
+            aria-label="Main navigation"
+          >
+            {navigation.map((item, index) => {
+              const isActive = activeSection === item.id;
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`sidebar-link ${
+                    isActive ? "active" : ""
+                  }`}
+                  aria-current={
+                    isActive ? "location" : undefined
+                  }
+                  onClick={() => handleNavigation(item.id)}
+                >
+                  <span className="sidebar-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <span>{item.label}</span>
+
+                  <span
+                    className="sidebar-indicator"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="sidebar-socials">
+            <p className="sidebar-label">ELSEWHERE</p>
+
+            <nav aria-label="Social links">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sidebar-social-link"
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        <div className="sidebar-footer">
+          <p>For work, collaborations & inquiries</p>
+
+          <a href="mailto:garcia.rujmichael@gmail.com">
+            Get in touch ↗
+          </a>
+        </div>
+      </aside>
+    </>
   );
 }

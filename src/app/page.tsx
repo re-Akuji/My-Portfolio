@@ -1,22 +1,9 @@
-import Link from "next/link";
 import Stack from "@/components/Stack";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Navbar from "../components/NavBar";
-
-type NavigationItem = {
-  label: string;
-  href: string;
-};
-
-const navigation: NavigationItem[] = [
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
-];
 
 export default function Home() {
   return (
