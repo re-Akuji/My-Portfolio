@@ -6,7 +6,7 @@ type SectionLayoutProps = {
   title: ReactNode;
   children: ReactNode;
 } & (
-  | { variant?: "content"; number: string }
+  | { variant?: "content"; number?: string }
   | { variant: "hero"; aside: ReactNode }
 );
 
@@ -36,7 +36,7 @@ export default function SectionLayout(props: SectionLayoutProps) {
       aria-labelledby={`${id}-title`}
     >
       <p className="section-label">
-        {props.number} / {label}
+        {props.number ? `${props.number} / ` : ""}{label}
       </p>
 
       <div className="section-content">

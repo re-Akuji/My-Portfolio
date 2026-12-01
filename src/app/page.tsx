@@ -10,7 +10,7 @@ export default function Home() {
     <div className="site-container">
       <Navbar />
 
-      <main>
+      <main className="home-page">
         <Hero />
 
         <Projects />

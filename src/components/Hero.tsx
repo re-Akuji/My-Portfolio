@@ -7,10 +7,12 @@ export default function Hero() {
     <SectionLayout
       id="hero"
       variant="hero"
-      label="RUJ MICHAEL GARCIA / PORTFOLIO 2026"
+      label="Ruj Michael Garcia"
       title={
         <>
-          Building softwares with <span>PURPOSE.</span>
+          I build
+          <br />
+          web apps.
         </>
       }
       aside={
@@ -28,12 +30,13 @@ export default function Hero() {
       }
     >
       <p className="hero-description">
-        I build practical web applications that make everyday tasks simpler,
-        combining modern technology with thoughtful user experiences.
+        My work includes a date-based expense tracker and a community
+        lost-and-found app that keeps personal contact details out of shared
+        listings.
       </p>
 
       <Link href="#projects" className="action-link">
-        Explore my work ↗
+        View selected work
       </Link>
     </SectionLayout>
   );

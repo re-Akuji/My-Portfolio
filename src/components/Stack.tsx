@@ -4,8 +4,6 @@ const skillGroups = [
   {
     id: "frontend",
     title: "FRONTEND",
-    symbol: "</>",
-    description: "Interfaces & user experiences",
     skills: [
       "HTML",
       "CSS",
@@ -21,8 +19,6 @@ const skillGroups = [
   {
     id: "backend",
     title: "BACKEND",
-    symbol: "{}",
-    description: "APIs, logic & databases",
     skills: [
       "Node.js",
       "Express.js",
@@ -35,9 +31,7 @@ const skillGroups = [
   },
   {
     id: "developer-tools",
-    title: "DEVELOPER TOOLS",
-    symbol: ">_",
-    description: "Development & workflow",
+    title: "TOOLS & WORKFLOW",
     skills: [
       "Git",
       "GitHub",
@@ -51,21 +45,13 @@ const skillGroups = [
 
 export default function Stack() {
   return (
-    <SectionLayout id="stack" number="03" label="STACK" title="Stack">
+    <SectionLayout id="stack" label="Technologies" title="Stack">
       <p>The languages, frameworks, and tools behind my projects.</p>
 
       <div className="stack-list">
         {skillGroups.map((group) => (
           <div className="skill-group" key={group.id}>
-            <div className="skill-group-heading">
-              <span className="skill-group-symbol" aria-hidden="true">
-                {group.symbol}
-              </span>
-              <div>
-                <h3 id={`${group.id}-title`}>{group.title}</h3>
-                <p>{group.description}</p>
-              </div>
-            </div>
+            <h3 id={`${group.id}-title`}>{group.title}</h3>
 
             <ul className="skill-items" aria-labelledby={`${group.id}-title`}>
               {group.skills.map((skill) => (

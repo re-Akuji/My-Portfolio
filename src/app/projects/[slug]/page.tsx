@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </a>
       </header>
 
-      <SectionLayout id="overview" number="01" label="OVERVIEW" title="The project">
+      <SectionLayout id="overview" label="Overview" title="The project">
         <p>{project.description}</p>
         <h3 className="project-detail-subheading">Tech stack</h3>
         <ul className="project-tech-list" aria-label={`${project.title} technologies`}>
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </SectionLayout>
 
       {project.image && (
-        <SectionLayout id="screenshots" number="02" label="SCREENSHOTS" title="A closer look">
+        <SectionLayout id="screenshots" label="Screenshot" title="A closer look">
           <figure className="project-detail-figure">
             <a href={project.image} target="_blank" rel="noopener noreferrer"
               aria-label={`Open full-size ${project.title} screenshot (new tab)`}>
@@ -68,24 +68,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </SectionLayout>
       )}
 
-      <SectionLayout id="features" number="03" label="FEATURES" title="Key features">
+      <SectionLayout id="features" label="Features" title="Key features">
         <ul className="project-detail-list">
           {project.features.map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
       </SectionLayout>
 
-      <SectionLayout id="implementation" number="04" label="IMPLEMENTATION" title="How it works">
+      <SectionLayout id="implementation" label="Implementation" title="How it works">
         {project.implementation.map((detail) => <p key={detail}>{detail}</p>)}
       </SectionLayout>
 
-      <SectionLayout id="challenges" number="05" label="CHALLENGES" title="Challenges & next steps">
-        {project.challenges.length > 0 ? (
-          project.challenges.map((challenge) => <p key={challenge}>{challenge}</p>)
-        ) : (
-          <p>Development challenge notes have not been documented yet.</p>
-        )}
-        <Link className="action-link" href="/#projects">Back to all projects</Link>
-      </SectionLayout>
+      {project.challenges.length > 0 && (
+        <SectionLayout id="challenges" label="Deployment" title="Operational note">
+          {project.challenges.map((challenge) => <p key={challenge}>{challenge}</p>)}
+        </SectionLayout>
+      )}
     </>
   );
 }

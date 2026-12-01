@@ -1,38 +1,73 @@
-import ProjectCard from "@/components/ProjectCard";
-import ProjectShowcase from "@/components/ProjectShowcase";
+import Image from "next/image";
+import Link from "next/link";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
-    <section id="projects" className="projects-showcase" aria-labelledby="projects-title">
+    <section
+      id="projects"
+      className="projects-preview"
+      aria-labelledby="projects-title"
+    >
       <header className="projects-intro">
-        <p className="section-label">01 / SELECTED WORK</p>
+        <p className="section-label">Selected work</p>
         <div className="section-content">
           <h2 id="projects-title">Projects</h2>
-          <p>
-            A collection of applications I&apos;ve built while exploring software
-            development.
-          </p>
+          <p>Expense tracking and community lost-and-found, built as full-stack apps.</p>
         </div>
+        <Link className="all-projects-link" href="/projects">
+          View all projects <span aria-hidden="true">↗</span>
+        </Link>
       </header>
 
-      <ProjectShowcase count={projects.length}>
-        {/* Stable positions for the showcase's project navigation. */}
-        <div className="project-scroll-targets" aria-hidden="true">
-          {projects.map((project, index) => (
-            <span
-              key={project.id}
-              id={`project-position-${project.id}`}
-              style={{ top: `${index * 100}svh` }}
-            />
-          ))}
-        </div>
-        <div className="project-stage">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} projects={projects} />
-          ))}
-        </div>
-      </ProjectShowcase>
+      <div className="project-preview-grid">
+        {projects.map((project, index) => (
+          <Link
+            key={project.id}
+            href="/projects"
+            className="project-preview-card"
+            aria-label={`Open the project showcase, starting with ${project.title}`}
+          >
+            <div className="project-preview-image">
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={`${project.title} application preview`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 42vw"
+                  className="project-preview-screenshot"
+                />
+              ) : (
+                <span className="project-preview-placeholder">{project.title}</span>
+              )}
+              <span className="project-preview-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div className="project-preview-content">
+              <div className="project-preview-meta">
+                <span>{project.category}</span>
+                <time dateTime={String(project.year)}>{project.year}</time>
+              </div>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+
+              <div className="project-preview-footer">
+                <ul aria-label={`${project.title} technologies`}>
+                  {project.technologies.slice(0, 3).map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                  {project.technologies.length > 3 && (
+                    <li>+{project.technologies.length - 3}</li>
+                  )}
+                </ul>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

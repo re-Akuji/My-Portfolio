@@ -10,15 +10,9 @@ export default function Contact() {
   return (
     <SectionLayout
       id="contact"
-      number="04"
-      label="CONTACT"
-      title="Let's connect."
+      label="Contact"
+      title="Get in touch"
     >
-      <p>
-        Get in touch by email, connect on Facebook, or explore my work on
-        GitHub.
-      </p>
-
       <ul className="contact-links">
         {contactLinks.map(({ label, href }) => (
           <li key={label}>
@@ -29,9 +23,6 @@ export default function Contact() {
               rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             >
               <span>{label}</span>
-              <span className="contact-link-arrow" aria-hidden="true">
-                ↗
-              </span>
             </a>
           </li>
         ))}

@@ -151,13 +151,13 @@ export default function Navbar({ projectPage = false }: { projectPage?: boolean 
         </div>
 
         <div className="sidebar-scroll">
-          <p className="sidebar-label">MENU</p>
+          <p className="sidebar-label">Sections</p>
 
           <nav
             className="sidebar-nav"
             aria-label="Main navigation"
           >
-            {navigation.map((item, index) => {
+            {navigation.map((item) => {
               const isActive = (projectPage ? "projects" : activeSection) === item.id;
 
               return (
@@ -172,10 +172,6 @@ export default function Navbar({ projectPage = false }: { projectPage?: boolean 
                   }
                   onClick={() => handleNavigation(item.id)}
                 >
-                  <span className="sidebar-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <span>{item.label}</span>
 
                   <span
@@ -188,7 +184,7 @@ export default function Navbar({ projectPage = false }: { projectPage?: boolean 
           </nav>
 
           <div className="sidebar-socials">
-            <p className="sidebar-label">ELSEWHERE</p>
+            <p className="sidebar-label">Elsewhere</p>
 
             <nav aria-label="Social links">
               {socialLinks.map((link) => (
