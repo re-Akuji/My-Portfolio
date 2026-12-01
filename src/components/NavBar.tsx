@@ -22,12 +22,14 @@ const socialLinks = [
   },
 ];
 
-export default function Navbar() {
+export default function Navbar({ projectPage = false }: { projectPage?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
 
   // Update active navigation item while scrolling
   useEffect(() => {
+    if (projectPage) return;
+
     function updateActiveSection() {
       const threshold = window.innerHeight * 0.35;
       let current = "hero";
@@ -65,7 +67,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
     };
-  }, []);
+  }, [projectPage]);
 
   // Close mobile menu with Escape
   useEffect(() => {
@@ -93,7 +95,7 @@ export default function Navbar() {
     <>
       {/* Mobile header */}
       <div className="mobile-topbar">
-        <Link href="#hero" className="mobile-brand">
+        <Link href={projectPage ? "/#hero" : "#hero"} className="mobile-brand">
           akuji<span>.</span>
         </Link>
 
@@ -128,7 +130,7 @@ export default function Navbar() {
         <div className="sidebar-brand">
           <div>
             <Link
-              href="#hero"
+              href={projectPage ? "/#hero" : "#hero"}
               className="sidebar-logo"
               onClick={() => handleNavigation("hero")}
             >
@@ -156,12 +158,12 @@ export default function Navbar() {
             aria-label="Main navigation"
           >
             {navigation.map((item, index) => {
-              const isActive = activeSection === item.id;
+              const isActive = (projectPage ? "projects" : activeSection) === item.id;
 
               return (
                 <Link
                   key={item.id}
-                  href={item.href}
+                  href={projectPage ? `/${item.href}` : item.href}
                   className={`sidebar-link ${
                     isActive ? "active" : ""
                   }`}
