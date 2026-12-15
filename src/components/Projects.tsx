@@ -34,19 +34,19 @@ export default function Projects() {
                   src={project.image}
                   alt={`${project.title} application preview`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 42vw"
+                  sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1104px) calc(92vw - 248px), calc(50vw - 140px - min(4vw, 72px))"
                   className="project-preview-screenshot"
                 />
               ) : (
                 <span className="project-preview-placeholder">{project.title}</span>
               )}
-              <span className="project-preview-number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
             </div>
 
             <div className="project-preview-content">
               <div className="project-preview-meta">
+                <span className="project-preview-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <span>{project.category}</span>
                 <time dateTime={String(project.year)}>{project.year}</time>
               </div>
