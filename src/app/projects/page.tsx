@@ -1,6 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import ProjectCard from "@/components/ProjectCard";
-import ProjectShowcase from "@/components/ProjectShowcase";
 import { projects } from "@/data/projects";
 
 export default function ProjectsPage() {
@@ -20,27 +19,83 @@ export default function ProjectsPage() {
       </header>
 
       <section className="all-projects-showcase" aria-label="Project showcase">
-        <ProjectShowcase count={projects.length}>
-          <div className="project-scroll-targets" aria-hidden="true">
-            {projects.map((project, index) => (
-              <span
-                key={project.id}
-                id={`project-position-${project.id}`}
-                style={{ top: `${index * 100}svh` }}
-              />
-            ))}
-          </div>
-          <div className="project-stage">
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                projects={projects}
-              />
-            ))}
-          </div>
-        </ProjectShowcase>
+        <div className="project-preview-grid">
+          {projects.map((project, index) => (
+            <article
+              key={project.id}
+              id={`project-${project.id}`}
+              className="project-preview-card"
+              aria-labelledby={`project-${project.id}-title`}
+            >
+              <Link
+                href={`/projects/${project.id}`}
+                className="project-preview-link"
+                aria-label={`View project: ${project.title}`}
+              >
+                <div className="project-preview-image">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} application preview`}
+                      fill
+                      sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1104px) calc(92vw - 248px), calc(50vw - 140px - min(4vw, 72px))"
+                      className="project-preview-screenshot"
+                    />
+                  ) : (
+                    <span className="project-preview-placeholder">{project.title}</span>
+                  )}
+                </div>
+                <div className="project-preview-meta">
+                  <span className="project-preview-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{project.category}</span>
+                  <time dateTime={String(project.year)}>{project.year}</time>
+                </div>
+                <h2 id={`project-${project.id}-title`}>
+                  {project.title} <span aria-hidden="true">↗</span>
+                </h2>
+              </Link>
+
+              <div className="project-preview-content">
+                <p>{project.description}</p>
+                <ul className="project-tech-list" aria-label={`${project.title} technologies`}>
+                  {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
+                </ul>
+
+                <h3>Key features</h3>
+                <ul className="project-detail-list">
+                  {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+
+                <h3>How it works</h3>
+                {project.implementation.map((detail) => <p key={detail}>{detail}</p>)}
+
+                {project.challenges.length > 0 && (
+                  <>
+                    <h3>Operational note</h3>
+                    {project.challenges.map((challenge) => <p key={challenge}>{challenge}</p>)}
+                  </>
+                )}
+              </div>
+
+              <div className="project-preview-footer">
+                <Link href={`/projects/${project.id}`} className="action-link">
+                  View project <span aria-hidden="true">↗</span>
+                </Link>
+                <a
+                  className="action-link"
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} on GitHub`}
+                >
+                  View source <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   );

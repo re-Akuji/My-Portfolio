@@ -11,7 +11,7 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project, index, projects }: ProjectCardProps) {
   const number = String(index + 1).padStart(2, "0");
-  // One viewport per handoff, with a steady hold at either end. Keep these
+  // One track width per handoff, with a steady hold at either end. Keep these
   // ranges aligned with the track height and anchor positions in Projects.
   const transitions = Math.max(1, projects.length - 1);
   const scrollRange = {

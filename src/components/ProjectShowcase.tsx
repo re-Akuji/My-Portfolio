@@ -19,11 +19,12 @@ export default function ProjectShowcase({
     if (!container || count < 2 || !CSS.supports("animation-timeline", "scroll()")) return;
 
     const media = window.matchMedia(SHOWCASE_MEDIA);
-    let target = 0;
+    let target = container.scrollLeft;
     let position = 0;
     let frame = 0;
     let lastTime = 0;
-    let wheelDriven = false;
+    const projectStep = () => (container.scrollWidth - container.clientWidth) / (count - 1);
+    let step = projectStep();
     let pendingFocus: HTMLElement | null = null;
     let gestureTimer: ReturnType<typeof setTimeout> | undefined;
     let gestureAxis: "x" | "y" | null = null;
@@ -42,11 +43,10 @@ export default function ProjectShowcase({
     const stop = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      wheelDriven = false;
       pendingFocus = null;
       clearTimeout(gestureTimer);
       gestureAxis = null;
-      target = position = container.scrollTop;
+      target = position = container.scrollLeft;
     };
 
     const animate = (time: number) => {
@@ -55,38 +55,41 @@ export default function ProjectShowcase({
       // Time-based easing stays consistent across different refresh rates.
       position += (target - position) * (1 - Math.exp(-elapsed / 220));
       if (Math.abs(target - position) < 0.5) {
-        container.scrollTop = target;
+        container.scrollLeft = target;
         position = target;
         frame = 0;
         pendingFocus?.focus({ preventScroll: true });
         pendingFocus = null;
         return;
       }
-      container.scrollTop = position;
+      container.scrollLeft = position;
       frame = requestAnimationFrame(animate);
     };
 
     const moveTo = (next: number) => {
-      target = Math.max(0, Math.min(container.scrollHeight - container.clientHeight, next));
+      target = Math.max(0, Math.min(container.scrollWidth - container.clientWidth, next));
       if (!frame) {
-        position = container.scrollTop;
+        position = container.scrollLeft;
         lastTime = performance.now();
         frame = requestAnimationFrame(animate);
       }
     };
 
+    // Preserve the selected project when the available width or motion mode changes.
     const syncMode = () => {
+      const index = step ? Math.round(target / step) : 0;
       stop();
       if (media.matches) container.dataset.scrollShowcase = "";
       else delete container.dataset.scrollShowcase;
-      container.scrollTop = target = position = 0;
+      step = projectStep();
+      container.scrollLeft = target = position = index * step;
     };
 
     const onWheel = (event: WheelEvent) => {
       if (!media.matches || event.ctrlKey) return;
       if (!isOverScreenshot(event)) return;
 
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? container.clientHeight : 1;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? container.clientWidth : 1;
       if (!event.deltaX && !event.deltaY) return;
       if (!gestureAxis) {
         gestureAxis = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? "x" : "y";
@@ -94,7 +97,7 @@ export default function ProjectShowcase({
       }
       const direction = gestureAxis === "x" ? event.deltaX : event.deltaY;
       const delta = direction * unit * 0.45;
-      const maximum = container.scrollHeight - container.clientHeight;
+      const maximum = container.scrollWidth - container.clientWidth;
       // Hand scrolling back to the page once the first/last project is reached.
       if ((delta < 0 && position <= 0.5) || (delta > 0 && position >= maximum - 0.5)) {
         clearTimeout(gestureTimer);
@@ -102,13 +105,11 @@ export default function ProjectShowcase({
         return;
       }
       event.preventDefault();
-      wheelDriven = true;
       pendingFocus = null;
       moveTo(target + delta);
       clearTimeout(gestureTimer);
       gestureTimer = setTimeout(() => {
         gestureAxis = null;
-        const step = maximum / (count - 1);
         const travel = target - gestureStart;
         let index = Math.round(target / step);
         // A short two-finger swipe should not get stuck in a timeline hold.
@@ -117,14 +118,6 @@ export default function ProjectShowcase({
         }
         moveTo(index * step);
       }, 180);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (wheelDriven && !isOverScreenshot(event)) stop();
-    };
-
-    const onPointerLeave = () => {
-      if (wheelDriven) stop();
     };
 
     const onClick = (event: MouseEvent) => {
@@ -139,27 +132,35 @@ export default function ProjectShowcase({
       event.preventDefault();
       clearTimeout(gestureTimer);
       gestureAxis = null;
-      wheelDriven = false;
       pendingFocus = document.activeElement === link
         ? container.querySelectorAll<HTMLElement>(".project-progress")[index] ?? null
         : null;
-      moveTo((index / (count - 1)) * (container.scrollHeight - container.clientHeight));
+      moveTo(index * step);
+    };
+
+    // The native swipe layout scrolls without the wheel animation.
+    const onScroll = () => {
+      // A resize can dispatch scroll before ResizeObserver updates the step.
+      if (!media.matches && step === projectStep()) target = position = container.scrollLeft;
     };
 
     syncMode();
+    const observer = new ResizeObserver(() => {
+      if (step !== projectStep()) syncMode();
+    });
+    observer.observe(container);
+    container.addEventListener("scroll", onScroll);
     media.addEventListener("change", syncMode);
     container.addEventListener("wheel", onWheel, { passive: false });
     container.addEventListener("click", onClick);
-    container.addEventListener("pointermove", onPointerMove);
-    container.addEventListener("pointerleave", onPointerLeave);
     return () => {
+      observer.disconnect();
+      container.removeEventListener("scroll", onScroll);
       stop();
       delete container.dataset.scrollShowcase;
       media.removeEventListener("change", syncMode);
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("click", onClick);
-      container.removeEventListener("pointermove", onPointerMove);
-      container.removeEventListener("pointerleave", onPointerLeave);
     };
   }, [count]);
 
