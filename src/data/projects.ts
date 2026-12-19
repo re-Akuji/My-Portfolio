@@ -21,6 +21,29 @@ export type Project = {
 // (README.md, src/app.js, src/models/item.model.js).
 export const projects: Project[] = [
   {
+    id: "smartsales",
+    title: "SmartSales",
+    description:
+      "I collaborated with a team to build SmartSales, a retail app for recording sales, tracking inventory, and forecasting revenue.",
+    category: "Full-stack application",
+    technologies: ["React", "Laravel", "Python", "Darts"],
+    year: 2026,
+    githubUrl: "https://github.com/kervsotit/SmartMonitoring-System",
+    image: "/images/smartsales.jpg",
+    features: [
+      "Record sales at checkout and look up past transactions.",
+      "See which products are running low or out of stock.",
+      "Compare sales with the previous period and identify top-selling products.",
+      "View sales forecasts for the next 7, 30, or 90 days.",
+    ],
+    implementation: [
+      "The React dashboard uses a Laravel API to display sales trends, recent transactions, and stock alerts.",
+      "At checkout, Laravel locks the selected product records while it checks stock and records the sale. This prevents two cashiers from selling the same last item.",
+      "Laravel sends daily sales totals from up to 90 days of completed transactions to a Python service that uses Darts to forecast revenue.",
+    ],
+    challenges: [],
+  },
+  {
     id: "expense-tracker",
     title: "Expense Tracker",
     description:
