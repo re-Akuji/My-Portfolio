@@ -6,7 +6,8 @@ export default function About() {
   return (
     <section id="about" className="content-section" aria-labelledby="about-title">
       <div className="portrait-frame">
-        <Image src={portrait} alt="Ruj Michael Garcia" className="portrait" sizes="(max-width: 760px) 128px, 280px" />
+        <Image src={portrait} alt="Ruj Michael Garcia" className="portrait" loading="eager"
+          sizes="(max-width: 760px) 128px, 280px" />
       </div>
       <div className="section-content">
         <h2 id="about-title">About me</h2>
