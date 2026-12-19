@@ -52,6 +52,7 @@
   --border: 1px solid var(--line);
   --motion: 180ms ease-out;
   --loader-step: 400ms;
+  --loader-slide: 650ms cubic-bezier(.76, 0, .24, 1);
 }
 
 * {
@@ -247,7 +248,7 @@ html:has(.site-loader:modal) {
 }
 
 .site-loader[data-phase="ready"] {
-  animation: loader-reveal var(--motion) forwards;
+  animation: loader-reveal var(--loader-slide) forwards;
 }
 
 .site-loader .brand {
@@ -289,7 +290,7 @@ html:has(.site-loader:modal) {
 }
 
 @keyframes loader-reveal {
-  to { opacity: 0; }
+  to { transform: translateY(-100%); }
 }
 
 @media (scripting: none) {

@@ -2,7 +2,7 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
-const minWait = 1_500;
+const minWait = 2_500;
 const maxWait = 12_000;
 const loaderStyle = { "--loader-limit": `${maxWait}ms` } as CSSProperties;
 
