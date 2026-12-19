@@ -1,43 +1,23 @@
-import Link from "next/link";
-import Image from "next/image";
-import SectionLayout from "./SectionLayout";
+import Icon from "./Icon";
+import StackDiagram from "./StackDiagram";
 
 export default function Hero() {
   return (
-    <SectionLayout
-      id="hero"
-      variant="hero"
-      label="Ruj Michael Garcia"
-      title={
-        <>
-          I build
-          <br />
-          web apps.
-        </>
-      }
-      aside={
-        <div className="hero-portrait">
-          <Image
-            src="/images/profile.jpg"
-            alt="Portrait of Ruj Garcia"
-            width={600}
-            height={600}
-            sizes="(max-width: 768px) 340px, (max-width: 1100px) 40vw, 420px"
-            loading="eager"
-            className="hero-image"
-          />
+    <section id="hero" className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="role"><Icon name="terminal" /> Full-Stack Web Developer</p>
+        <h1 id="hero-title">Ruj Michael<br />Garcia<span>.</span></h1>
+        <p className="hero-description">
+          I build web applications with React, Node.js, and Laravel, from the user interface to the API and database.
+        </p>
+        <div className="actions">
+          <a href="#projects" className="button primary">View projects <Icon name="down" /></a>
+          <a href="https://github.com/re-Akuji" target="_blank" rel="noopener noreferrer" className="button">
+            <Icon name="github" /> GitHub
+          </a>
         </div>
-      }
-    >
-      <p className="hero-description">
-        My work includes a date-based expense tracker and a community
-        lost-and-found app that keeps personal contact details out of shared
-        listings.
-      </p>
-
-      <Link href="#projects" className="action-link">
-        View selected work
-      </Link>
-    </SectionLayout>
+      </div>
+      <StackDiagram />
+    </section>
   );
 }

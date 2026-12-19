@@ -14,7 +14,7 @@ export type Project = {
   challenges: string[];
 };
 
-// IDs also serve as stable URL slugs. Card copy and screenshots are preserved.
+// IDs also serve as stable URL slugs.
 // Detail sources: expense-tracker at ac0458dd6f87a5c86d564afd71e1a71187439a5e
 // (src/App.jsx, src/services/api.js, backend/app/Http/Controllers/Api/ExpenseController.php)
 // and lost-and-found at cfa05746e719d46c3f5e6832ae2cec859017f9a0
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     id: "expense-tracker",
     title: "Expense Tracker",
     description:
-      "A full-stack expense management application for recording daily transactions, organizing spending by category, and reviewing expenses by date.",
+      "A personal ledger for recording expenses by category and checking daily totals in Philippine pesos.",
     category: "Full-stack application",
     technologies: ["React", "Vite", "Laravel", "MySQL"],
     year: 2026,
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     id: "lost-and-found",
     title: "Lost & Found",
     description:
-      "A community platform for reporting lost and found items, browsing listings, and managing personal reports.",
+      "A community board for reporting and finding lost items without publishing personal contact details.",
     category: "Community web application",
     technologies: ["Node.js", "Express.js", "MySQL"],
     year: 2026,

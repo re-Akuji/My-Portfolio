@@ -1,12 +1,12 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 export default function ProjectNotFound() {
   return (
-    <div className="project-detail-header">
-      <p className="eyebrow">404 / PROJECT NOT FOUND</p>
+    <div className="archive">
+      <p className="project-meta">404</p>
       <h1>Project not found</h1>
-      <p>This project is not available in the portfolio.</p>
-      <Link className="action-link" href="/#projects">Back to projects</Link>
+      <Link className="text-link" href="/projects"><Icon name="back" /> Browse all projects</Link>
     </div>
   );
 }

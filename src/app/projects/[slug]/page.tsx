@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Icon from "@/components/Icon";
+import { Technologies } from "@/components/ProjectCard";
 import SectionLayout from "@/components/SectionLayout";
 import { getProject, projects } from "@/data/projects";
 
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProject(slug);
   if (!project) notFound();
 
-  const title = `${project.title} | akuji`;
+  const title = `${project.title} | Ruj Michael Garcia`;
   return {
     title,
     description: project.description,
@@ -31,58 +33,41 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   return (
-    <>
-      <header className="project-detail-header">
-        <Link className="action-link" href="/#projects">
-          <span aria-hidden="true">←&nbsp;</span> Back to projects
-        </Link>
-        <div className="project-meta">
-          <span>{project.category}</span>
-          <time dateTime={String(project.year)}>{project.year}</time>
-        </div>
-        <h1>{project.title}</h1>
-        <a className="action-link" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-          View on GitHub <span aria-hidden="true">&nbsp;↗</span>
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </header>
-
-      <SectionLayout id="overview" label="Overview" title="The project">
-        <p>{project.description}</p>
-        <h3 className="project-detail-subheading">Tech stack</h3>
-        <ul className="project-tech-list" aria-label={`${project.title} technologies`}>
-          {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
-        </ul>
-      </SectionLayout>
-
-      {project.image && (
-        <SectionLayout id="screenshots" label="Screenshot" title="A closer look">
-          <figure className="project-detail-figure">
-            <a href={project.image} target="_blank" rel="noopener noreferrer"
+    <article className="project-detail">
+      <header className="detail-header">
+        <Link className="text-link" href="/projects"><Icon name="back" /> All projects</Link>
+        <div className="detail-intro">
+          <div>
+            <p className="project-meta">{project.category} / <time>{project.year}</time></p>
+            <h1>{project.title}</h1>
+            <p>{project.description}</p>
+            <Technologies project={project} />
+            <a className="button primary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" /> View on GitHub
+            </a>
+          </div>
+          {project.image && (
+            <a href={project.image} target="_blank" rel="noopener noreferrer" className="preview"
               aria-label={`Open full-size ${project.title} screenshot (new tab)`}>
               <Image src={project.image} alt={`Screenshot of ${project.title}`} fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1100px) 70vw, 65vw" />
+                loading="eager" sizes="(max-width: 900px) 92vw, (max-width: 1320px) 44vw, 560px" />
             </a>
-            <figcaption>{project.title} — open image to view full size.</figcaption>
-          </figure>
-        </SectionLayout>
-      )}
-
-      <SectionLayout id="features" label="Features" title="Key features">
-        <ul className="project-detail-list">
+          )}
+        </div>
+      </header>
+      <SectionLayout id="features" title="Key features">
+        <ul className="features">
           {project.features.map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
       </SectionLayout>
-
-      <SectionLayout id="implementation" label="Implementation" title="How it works">
+      <SectionLayout id="implementation" title="How it works">
         {project.implementation.map((detail) => <p key={detail}>{detail}</p>)}
       </SectionLayout>
-
       {project.challenges.length > 0 && (
-        <SectionLayout id="challenges" label="Deployment" title="Operational note">
+        <SectionLayout id="challenges" title="Deployment">
           {project.challenges.map((challenge) => <p key={challenge}>{challenge}</p>)}
         </SectionLayout>
       )}
-    </>
+    </article>
   );
 }

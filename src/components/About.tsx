@@ -1,20 +1,25 @@
-import SectionLayout from "./SectionLayout";
+import Image from "next/image";
+import Link from "next/link";
+import portrait from "../../public/images/profile.jpg";
 
 export default function About() {
   return (
-    <SectionLayout id="about" label="Background" title="About me">
-      <div className="about-intro">
+    <section id="about" className="content-section" aria-labelledby="about-title">
+      <div className="portrait-frame">
+        <Image src={portrait} alt="Ruj Michael Garcia" className="portrait" sizes="(max-width: 760px) 128px, 280px" />
+      </div>
+      <div className="section-content">
+        <h2 id="about-title">About me</h2>
         <p className="about-lead">
-          I&apos;m Ruj, a full-stack web developer working across interfaces,
-          APIs, and relational data.
+          I’m Ruj Michael Garcia. I build the interfaces people use and the APIs and databases behind them.
         </p>
-
         <p>
-          I pay attention to the behavior behind the screen: a date filter
-          should show the right spending total, and shared lost-and-found
-          listings should keep personal contact details private.
+          I pay close attention to what happens when people interact with an app.
+          In <Link href="/projects/expense-tracker">Expense Tracker</Link>, switching dates quickly
+          shouldn’t leave yesterday’s total on screen. In <Link href="/projects/lost-and-found">Lost &amp; Found</Link>,
+          sharing a listing should keep the owner’s phone number and email private.
         </p>
       </div>
-    </SectionLayout>
+    </section>
   );
 }

@@ -1,32 +1,28 @@
-import SectionLayout from "./SectionLayout";
-
-const contactLinks = [
-  { label: "Email", href: "mailto:garcia.rujmichael@gmail.com" },
-  { label: "Facebook", href: "https://www.facebook.com/ruj.garcia/" },
-  { label: "GitHub", href: "https://github.com/re-Akuji" },
-];
+import { email, socials } from "@/data/contact";
+import CopyEmail from "./CopyEmail";
+import Icon from "./Icon";
 
 export default function Contact() {
   return (
-    <SectionLayout
-      id="contact"
-      label="Contact"
-      title="Get in touch"
-    >
-      <ul className="contact-links">
-        {contactLinks.map(({ label, href }) => (
-          <li key={label}>
-            <a
-              className="contact-link"
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              <span>{label}</span>
+    <section id="contact" className="content-section" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>For work inquiries and collaborations</p>
+      </div>
+      <div className="contact-details">
+        <div className="email-row">
+          <a className="email" href={`mailto:${email}`}>{email}</a>
+          <CopyEmail />
+        </div>
+        <div className="actions">
+          {socials.map(({ name, icon, href }) => (
+            <a key={name} className="text-link" href={href} target="_blank" rel="noopener noreferrer">
+              <svg className="mark" aria-hidden="true"><use href={`/marks.svg#${icon}`} /></svg>
+              {name} <Icon name="external" />
             </a>
-          </li>
-        ))}
-      </ul>
-    </SectionLayout>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

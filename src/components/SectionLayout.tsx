@@ -2,48 +2,15 @@ import type { ReactNode } from "react";
 
 type SectionLayoutProps = {
   id: string;
-  label: string;
-  title: ReactNode;
+  title: string;
   children: ReactNode;
-} & (
-  | { variant?: "content"; number?: string }
-  | { variant: "hero"; aside: ReactNode }
-);
+};
 
-export default function SectionLayout(props: SectionLayoutProps) {
-  const { id, label, title, children } = props;
-
-  if (props.variant === "hero") {
-    return (
-      <section id={id} className="hero" aria-labelledby={`${id}-title`}>
-        <div className="hero-copy">
-          <p className="eyebrow">{label}</p>
-          <h1 id={`${id}-title`} className="hero-title">
-            {title}
-          </h1>
-          {children}
-        </div>
-
-        {props.aside}
-      </section>
-    );
-  }
-
+export default function SectionLayout({ id, title, children }: SectionLayoutProps) {
   return (
-    <section
-      id={id}
-      className="content-section"
-      aria-labelledby={`${id}-title`}
-    >
-      <p className="section-label">
-        {props.number ? `${props.number} / ` : ""}{label}
-      </p>
-
-      <div className="section-content">
-        <h2 id={`${id}-title`}>{title}</h2>
-
-        {children}
-      </div>
+    <section id={id} className="content-section" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <div className="section-content">{children}</div>
     </section>
   );
 }

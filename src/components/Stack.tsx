@@ -1,66 +1,49 @@
-import SectionLayout from "./SectionLayout";
-
-const skillGroups = [
+const groups = [
   {
-    id: "frontend",
-    title: "FRONTEND",
+    name: "Frontend",
     skills: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Vite",
-      "ESLint",
-      "Prettier",
+      ["html5", "HTML"], ["css", "CSS"], ["javascript", "JavaScript"], ["typescript", "TypeScript"],
+      ["react", "React"], ["nextdotjs", "Next.js"], ["vite", "Vite"],
     ],
   },
   {
-    id: "backend",
-    title: "BACKEND",
+    name: "Backend",
     skills: [
-      "Node.js",
-      "Express.js",
-      "Java",
-      "Laravel",
-      "PHP",
-      "MySQL",
-      "Supabase",
+      ["nodedotjs", "Node.js"], ["express", "Express.js"], ["java", "Java"], ["laravel", "Laravel"], ["php", "PHP"],
     ],
   },
   {
-    id: "developer-tools",
-    title: "TOOLS & WORKFLOW",
+    name: "Database",
+    skills: [["mysql", "MySQL"], ["postgresql", "PostgreSQL"], ["supabase", "Supabase"], ["neon", "Neon"]],
+  },
+  {
+    name: "Tools",
     skills: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Antigravity IDE",
-      "Cursor",
-      "Laragon",
+      ["git", "Git"], ["github", "GitHub"], ["vscode", "VS Code"], ["antigravity", "Antigravity"],
+      ["cursor", "Cursor"], ["laragon", "Laragon"], ["eslint", "ESLint"], ["prettier", "Prettier"],
     ],
   },
 ];
 
 export default function Stack() {
   return (
-    <SectionLayout id="stack" label="Technologies" title="Stack">
-      <p>The languages, frameworks, and tools behind my projects.</p>
-
-      <div className="stack-list">
-        {skillGroups.map((group) => (
-          <div className="skill-group" key={group.id}>
-            <h3 id={`${group.id}-title`}>{group.title}</h3>
-
-            <ul className="skill-items" aria-labelledby={`${group.id}-title`}>
-              {group.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
+    <section id="stack" className="content-section" aria-labelledby="stack-title">
+      <h2 id="stack-title">Tech stack</h2>
+      <div className="skill-list">
+        {groups.map(({ name, skills }) => (
+          <div key={name}>
+            <h3>{name}</h3>
+            <ul aria-label={name}>
+              {skills.map(([id, label]) => (
+                <li key={id}>
+                  <svg className="mark" aria-hidden="true"><use href={`/marks.svg#${id}`} /></svg>
+                  {label}
+                </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-    </SectionLayout>
+    </section>
   );
 }
