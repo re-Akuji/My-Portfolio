@@ -1,0 +1,119 @@
+/* Initial page load */
+html:has(.site-loader:modal) {
+  overflow: hidden;
+}
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s2);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: var(--foreground);
+  background: var(--background);
+  /* Release the page even if a resource stalls or hydration fails. */
+  animation: loader-exit var(--loader-limit) step-end forwards;
+}
+
+.site-loader::backdrop {
+  background: transparent;
+}
+
+.site-loader[data-phase="ready"] {
+  animation: loader-reveal var(--loader-slide) forwards;
+}
+
+.site-loader .brand {
+  font-size: var(--title);
+}
+
+.site-loader [role="status"] {
+  color: var(--muted);
+  font: var(--meta)/1.5 var(--font-code);
+}
+
+.loader-art {
+  width: min(84vw, 40svh, 20rem);
+  margin-bottom: var(--s2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader-art stop {
+    animation: loader-scan calc(3 * var(--loader-step)) ease-in-out infinite;
+  }
+
+  .loader-art stop:nth-of-type(2) {
+    animation-delay: var(--loader-step);
+  }
+
+  .loader-art stop:nth-of-type(3) {
+    animation-delay: calc(2 * var(--loader-step));
+  }
+}
+
+@keyframes loader-scan {
+  0%, 100% { stop-opacity: 1; }
+  40%, 60% { stop-opacity: .65; }
+}
+
+@keyframes loader-exit {
+  to { visibility: hidden; }
+}
+
+@keyframes loader-reveal {
+  to { transform: translateY(-100%); }
+}
+
+@media (scripting: none) {
+  .site-loader {
+    display: none;
+  }
+}
+
+/* Entries leave the server-rendered content visible without scripting. */
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.site-loader) {
+    --entry-state: paused;
+  }
+
+  [data-entry="playing"] {
+    animation: text-entry var(--entry-motion) var(--entry-step) backwards;
+    animation-play-state: var(--entry-state, running);
+  }
+
+  :is(h1, h2, h3, .role)[data-entry] {
+    --entry-x: calc(-1 * var(--s2));
+    animation-delay: 0ms;
+  }
+
+  .hero-description[data-entry] {
+    animation-delay: calc(2 * var(--entry-step));
+  }
+
+  @keyframes text-entry {
+    from { opacity: .35; translate: var(--entry-x, 0) 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader[data-phase="ready"] {
+    animation: loader-exit 0s forwards;
+  }
+
+  html, .showcase-track {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

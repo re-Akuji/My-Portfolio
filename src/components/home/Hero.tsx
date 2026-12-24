@@ -1,4 +1,4 @@
-import Icon from "./Icon";
+import Icon from "@/components/Icon";
 import StackDiagram from "./StackDiagram";
 
 export default function Hero() {

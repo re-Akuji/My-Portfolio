@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectCard from "@/components/projects/ProjectCard";
 import Icon from "@/components/Icon";
 
 export const metadata = { title: "All projects | Ruj Michael Garcia" };

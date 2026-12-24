@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
-import { ProjectExternalLink, Technologies } from "@/components/ProjectCard";
+import { ProjectExternalLink, ProjectMeta, Technologies } from "@/components/projects/ProjectInfo";
 import SectionLayout from "@/components/SectionLayout";
 import { getProject, projects } from "@/data/projects";
 
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Link className="text-link" href="/projects"><Icon name="back" /> All projects</Link>
         <div className="detail-intro">
           <div>
-            <p className="project-meta">{project.category} / <time>{project.year}</time></p>
+            <ProjectMeta project={project} />
             <h1>{project.title}</h1>
             <p>{project.description}</p>
             <Technologies project={project} />

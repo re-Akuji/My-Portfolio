@@ -1,14 +1,14 @@
-import Stack from "@/components/Stack";
-import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
-import Navbar from "@/components/NavBar";
+import NavBar from "@/components/NavBar";
+import Hero from "@/components/home/Hero";
+import Projects from "@/components/projects/Projects";
+import About from "@/components/home/About";
+import Stack from "@/components/home/Stack";
+import Contact from "@/components/home/Contact";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <NavBar />
       <main id="content" tabIndex={-1}>
         <Hero />
         <Projects />

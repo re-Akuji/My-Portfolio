@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { email } from "@/data/contact";
-import Icon from "./Icon";
+import Icon from "@/components/Icon";
 
 export default function CopyEmail() {
   const [message, setMessage] = useState("");

@@ -1,6 +1,6 @@
 import { email, socials } from "@/data/contact";
 import CopyEmail from "./CopyEmail";
-import Icon from "./Icon";
+import Icon from "@/components/Icon";
 
 export default function Contact() {
   return (

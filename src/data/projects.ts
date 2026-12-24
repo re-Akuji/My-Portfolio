@@ -1,5 +1,3 @@
-import expenseTrackerImage from "../../public/images/expense-tracker.jpg";
-
 export type Project = {
   id: string;
   title: string;
@@ -81,7 +79,7 @@ export const projects: Project[] = [
     technologies: ["React", "Vite", "Laravel", "MySQL"],
     year: 2026,
     githubUrl: "https://github.com/re-Akuji/expense-tracker",
-    image: expenseTrackerImage.src,
+    image: "/images/expense-tracker.jpg",
     features: [
       "Record expenses with a category, amount, description, and date.",
       "Choose a date to review that day's expenses.",

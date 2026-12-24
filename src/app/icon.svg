@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="6" fill="#101412" />
-  <g transform="translate(3 4)">
-    <path d="m2 9 15-8 15 8-15 8z" fill="#C6A6E8" />
-    <path d="m2 16 15 8 15-8M2 23l15 8 15-8" stroke="#C6A6E8" stroke-width="3.2" stroke-linejoin="round" fill="none" />
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="akuji">
+  <defs>
+    <linearGradient id="ak4t" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#E2BEFC"/>
+      <stop offset=".49" stop-color="#C68AF0"/>
+      <stop offset="1" stop-color="#9650D2"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="6" fill="#101412"/>
+  <g transform="translate(20 20) scale(0.92) translate(-20 -20)" fill-rule="evenodd">
+    <path d="M5 4 14.5 12H25.5L35 4 38 27.5 30 36H10L2 27.5Z M8 20 15.5 22.6 17 27 9.5 25Z M32 20 24.5 22.6 23 27 30.5 25Z" fill="url(#ak4t)"/>
   </g>
 </svg>

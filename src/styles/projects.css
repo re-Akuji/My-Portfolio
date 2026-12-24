@@ -1,0 +1,364 @@
+/* Project previews */
+.projects {
+  padding-top: clamp(var(--s10), 4vw, var(--s16));
+}
+
+.section-heading {
+  margin-bottom: var(--s8);
+}
+
+.section-heading .text-link {
+  flex: none;
+}
+
+.project-grid, .detail-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12) var(--gap);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+
+@media (width > 760px) {
+  .project-card {
+    display: grid;
+    /* Align the header, description, technologies, notes and actions across each pair. */
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+.project-link {
+  display: block;
+  width: 100%;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border-radius: var(--frame-radius);
+  overflow: hidden;
+  color: var(--accent);
+}
+
+.preview img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-link :is(h2,h3) {
+  font-size: var(--subtitle);
+  margin-top: var(--s6);
+}
+
+.project-link .icon {
+  color: var(--accent);
+  width: .85em;
+  height: .85em;
+}
+
+.project-link:hover {
+  color: var(--accent);
+}
+
+.project-link:hover .icon, .email:hover .icon {
+  transform: translate(2px, -2px);
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: var(--s2);
+  font: 450 var(--meta)/1.5 var(--font-code);
+}
+
+.technologies li {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--s1) var(--s3);
+}
+
+.project-card .actions {
+  gap: var(--s6);
+}
+
+.source {
+  color: var(--muted);
+}
+
+/* Native scroll snapping supports touch, trackpads and keyboard focus. */
+.showcase-track {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.showcase-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--s1);
+}
+
+.slide-frame {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .slide-frame {
+      animation: project-visibility linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes project-visibility {
+      0%, 100% { opacity: .25; }
+      43%, 57% { opacity: 1; }
+    }
+  }
+}
+
+.showcase-slide {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--panel-space);
+  padding-block: var(--s2);
+}
+
+.showcase-slide a:focus-visible {
+  outline-offset: -3px;
+}
+
+.showcase-slide .primary:focus-visible {
+  outline-color: var(--background);
+}
+
+.slide-copy h3 {
+  font-size: clamp(var(--subtitle), 2.4vw, 2rem);
+  margin-block: var(--s3) var(--s4);
+  overflow-wrap: anywhere;
+}
+
+.slide-copy .project-meta {
+  font-size: var(--meta);
+}
+
+.slide-copy .technologies {
+  margin-block: var(--s5) var(--s6);
+}
+
+.slide-copy .actions {
+  gap: var(--s6);
+}
+
+.project-window {
+  border-radius: var(--frame-radius);
+  border: var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.project-window:hover {
+  border-color: var(--accent);
+}
+
+.window-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--s10);
+  padding-inline: var(--s4);
+  font: var(--meta)/1.5 var(--font-code);
+  color: var(--muted);
+}
+
+.window-dots {
+  width: var(--radius);
+  height: var(--radius);
+  border-radius: 50%;
+  margin-inline: var(--s3);
+  background: currentColor;
+  box-shadow: var(--s3) 0 currentColor, calc(-1 * var(--s3)) 0 currentColor;
+}
+
+.project-window .preview {
+  border-radius: 0;
+}
+
+.showcase-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.slide-count {
+  font: var(--small)/1 var(--font-code);
+  color: var(--muted);
+}
+
+.slide-count strong {
+  color: var(--accent);
+}
+
+.slide-steps {
+  flex: 1;
+  display: flex;
+  margin-inline: var(--s3);
+}
+
+.slide-steps button {
+  flex: 1;
+  min-width: var(--target);
+  height: var(--target);
+}
+
+.slide-steps button::after {
+  display: block;
+  content: "";
+  height: 2px;
+  background: var(--line);
+  transition: background var(--motion);
+}
+
+.slide-steps button:hover::after {
+  background: var(--muted);
+}
+
+.slide-steps button[aria-current]::after {
+  background: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .showcase-slide {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s6);
+  }
+
+  .project-window {
+    grid-row: 1;
+  }
+
+  .window-bar {
+    padding-inline: var(--s3);
+    font-size: .75rem;
+  }
+
+  .slide-steps {
+    margin: 0;
+  }
+
+  .slide-steps button {
+    min-width: 0;
+  }
+
+  .slide-copy .actions {
+    gap: var(--s4);
+  }
+}
+
+/* Project pages */
+.archive, .detail-header {
+  border-top: none;
+  padding-top: var(--s8);
+}
+
+.archive h1, .detail-intro {
+  margin-block: var(--s10);
+}
+
+.project-link .project-meta {
+  margin-top: var(--s6);
+  font-size: var(--meta);
+}
+
+.project-link .project-meta + h2 {
+  margin-top: var(--s2);
+}
+
+.project-notes {
+  width: 100%;
+  border-block: var(--border);
+  padding-block: var(--s2);
+}
+
+.project-notes summary {
+  cursor: pointer;
+  min-height: var(--target);
+  line-height: var(--target);
+  font-size: var(--small);
+  font-weight: 550;
+}
+
+.project-notes summary::marker, .project-notes summary:hover {
+  color: var(--accent);
+}
+
+.project-notes > :not(summary) {
+  margin-block: var(--s4);
+}
+
+.detail-intro {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.detail-intro h1 {
+  margin-block: var(--s3) var(--s6);
+}
+
+.detail-intro .technologies {
+  margin-block: var(--s6) var(--s8);
+}
+
+.detail-intro .preview {
+  cursor: zoom-in;
+}
+
+.features {
+  padding-left: var(--s5);
+}
+
+.features li::marker {
+  color: var(--accent);
+}
+
+.features li + li {
+  margin-top: var(--s3);
+}
+
+@media (max-width: 900px) {
+  .detail-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+    gap: var(--s1);
+    margin-bottom: var(--s6);
+  }
+}

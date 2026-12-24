@@ -1,12 +1,15 @@
+import type { CSSProperties } from "react";
+
+// Draw from back to front so the plates overlap in the correct order.
 const layers = [
-  { label: "Database", y: 350, id: "database" },
+  { label: "Database", y: 356, id: "database" },
   { label: "Backend", y: 230, id: "backend" },
-  { label: "Frontend", y: 110, id: "frontend" },
+  { label: "Frontend", y: 104, id: "frontend" },
 ];
 
 export default function StackDiagram() {
   return (
-    <svg className="stack-diagram" viewBox="0 0 560 480" role="img"
+    <svg className="stack-diagram" viewBox="0 0 560 480" role="group"
       aria-label="Web application architecture. A frontend interface connects to a backend service backed by a database."
       strokeLinejoin="round" strokeLinecap="round" fill="none">
       <defs>
@@ -67,12 +70,28 @@ export default function StackDiagram() {
         <path strokeDasharray="3 6" d="M57 110v260M383 110v260M220 28v422" />
       </g>
       {layers.map(({ y, label, id }) => (
-        <g key={id} transform={`translate(220 ${y})`} className="diagram-layer">
-          <use href="#plate" />
-          <use href={`#${id}-art`} />
-          <path d="M98-7h75l29-29h6" stroke="currentColor" strokeWidth="1.25" />
-          <circle cx="98" cy="-7" r="4" fill="currentColor" />
-          <text x="218" y="-31" fill="var(--foreground)" fontSize="16">{label}</text>
+        <g key={id} transform={`translate(220 ${y})`} className="diagram-layer"
+          role="group" aria-label={label} tabIndex={0}>
+          {/* Keep the original footprint under the pointer as the plate lifts. */}
+          <use href="#plate" opacity="0" />
+          <g className="diagram-platform">
+            <use href="#plate" />
+            <use className="diagram-focus" href="#plane" transform="scale(.94 .9)"
+              stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+            <use href={`#${id}-art`} />
+            <g className="diagram-callout" pointerEvents="none" aria-hidden="true">
+              <path className="diagram-trace" pathLength="1" d="M98-7h75l29-29h6"
+                stroke="currentColor" strokeWidth="1.25" />
+              <circle cx="98" cy="-7" r="4" fill="currentColor" />
+              <g transform="translate(218 -31)" fill="var(--foreground)" fontSize="16"
+                style={{ "--letters": label.length } as CSSProperties}>
+                <text>{Array.from(label, (letter, index) => (
+                  <tspan key={index} style={{ "--index": index } as CSSProperties}>{letter}</tspan>
+                ))}</text>
+                <rect className="diagram-caret" y="-.8em" width=".1em" height=".95em" />
+              </g>
+            </g>
+          </g>
         </g>
       ))}
     </svg>

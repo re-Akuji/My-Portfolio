@@ -1,9 +1,9 @@
 "use client";
 
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
-import Icon from "./Icon";
+import Icon from "@/components/Icon";
 
-function number(value: number) {
+function formatSlideNumber(value: number) {
   return String(value).padStart(2, "0");
 }
 
@@ -74,7 +74,7 @@ export default function ProjectShowcase({ children, titles }: { children: ReactN
       {last > 0 && (
         <div className="showcase-controls">
           <span className="slide-count" aria-live="polite" aria-atomic="true">
-            <strong>{number(current + 1)}</strong> / {number(titles.length)}
+            <strong>{formatSlideNumber(current + 1)}</strong> / {formatSlideNumber(titles.length)}
             <span className="visually-hidden"> {titles[current]}</span>
           </span>
           <div className="slide-steps">

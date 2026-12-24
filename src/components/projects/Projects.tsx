@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { projects } from "@/data/projects";
-import Icon from "./Icon";
-import { ProjectExternalLink, Technologies } from "./ProjectCard";
+import Icon from "@/components/Icon";
+import { ProjectExternalLink, ProjectMeta, Technologies } from "./ProjectInfo";
 import ProjectShowcase from "./ProjectShowcase";
 
 export default function Projects() {
@@ -19,7 +19,7 @@ export default function Projects() {
           <article className="showcase-slide" key={project.id} id={`project-${project.id}`}
             aria-labelledby={`${project.id}-title`}>
             <div className="slide-copy">
-              <p className="project-meta">{project.category} / <time>{project.year}</time></p>
+              <ProjectMeta project={project} />
               <h3 id={`${project.id}-title`}>{project.title}</h3>
               <p>{project.description}</p>
               <Technologies project={project} />

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import portrait from "../../public/images/profile.jpg";
+import portrait from "../../../public/images/profile.jpg";
 
 export default function About() {
   return (

@@ -1,0 +1,150 @@
+/* Introduction */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: var(--s6);
+  padding: var(--hero-space) var(--gutter) var(--hero-space) var(--gutter-start, var(--gutter));
+}
+
+.role {
+  font: 500 var(--small)/1.5 var(--font-code);
+  color: var(--accent);
+  gap: var(--s3);
+}
+
+.role .icon {
+  width: 1.4em;
+  height: 1.4em;
+  stroke-width: 2.3;
+}
+
+.hero h1 {
+  font-size: var(--name);
+  line-height: 1.02;
+  margin-block: var(--s5) var(--s6);
+  font-weight: 620;
+}
+
+.hero-description {
+  max-width: 45ch;
+  font-size: var(--lead);
+}
+
+.hero .actions {
+  margin-top: var(--s8);
+}
+
+.hero .primary:hover .icon:last-child {
+  transform: translateY(2px);
+}
+
+/* Interactive architecture diagram */
+.stack-diagram {
+  display: block;
+  width: 100%;
+  font-family: var(--font-code);
+  color: var(--accent);
+}
+
+.diagram-layer {
+  outline: none;
+  transition: color var(--motion);
+}
+
+.diagram-focus {
+  visibility: hidden;
+}
+
+.diagram-layer:focus-visible .diagram-focus {
+  visibility: visible;
+}
+
+.diagram-layer:is(:hover, :focus-visible) {
+  color: var(--foreground);
+}
+
+.diagram-callout, .diagram-callout tspan, .diagram-caret {
+  opacity: 0;
+}
+
+.diagram-callout, .diagram-callout tspan {
+  transition: opacity var(--motion);
+}
+
+.diagram-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--motion);
+}
+
+.diagram-layer:is(:hover, :focus-visible) .diagram-callout {
+  opacity: 1;
+}
+
+.diagram-layer:is(:hover, :focus-visible) .diagram-trace {
+  stroke-dashoffset: 0;
+  transition-duration: var(--trace-duration);
+}
+
+.diagram-layer:is(:hover, :focus-visible) tspan {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-platform {
+    transition: transform var(--entry-motion);
+  }
+
+  .diagram-layer:is(:hover, :focus-visible) .diagram-platform {
+    transform: translateY(calc(-1 * var(--s2)));
+  }
+
+  .diagram-layer:is(:hover, :focus-visible) tspan {
+    transition: none;
+    animation: type-letter var(--typing-step) steps(1, end)
+      calc(var(--trace-duration) + var(--index) * var(--typing-step)) backwards;
+  }
+
+  .diagram-layer:is(:hover, :focus-visible) .diagram-caret {
+    animation: type-caret calc(var(--letters) * var(--typing-step)) steps(var(--letters)) var(--trace-duration);
+  }
+
+  @keyframes type-letter {
+    from { opacity: 0; }
+  }
+
+  @keyframes type-caret {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 1; transform: translateX(calc(var(--letters) * 1ch)); }
+  }
+}
+
+@media (max-width: 1000px) {
+  .diagram-callout > g {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: var(--s8);
+    gap: var(--s8);
+  }
+
+  .hero .actions {
+    gap: var(--s3);
+    margin-top: var(--s6);
+  }
+
+  .hero .button {
+    padding-inline: var(--s4);
+    gap: var(--s2);
+  }
+
+  .stack-diagram {
+    max-width: 420px;
+    justify-self: center;
+  }
+}

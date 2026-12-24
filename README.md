@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ruj Michael Garcia · Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js App Router, React, TypeScript, and CSS. The homepage features a project carousel, an interactive architecture diagram, and a tech stack. The project archive and detail pages use the same data as the carousel.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 20.9 or newer and npm. From the repository root, run
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` to check changes. Use `npm start` after a successful build to preview the production site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Find a file
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Location | Contents |
+| --- | --- |
+| [src/app](src/app) | Routes, root layout, browser icons, and shared styles |
+| [src/components](src/components) | Shared navigation, loader, entry animations, icons, and section layout |
+| [src/components/home](src/components/home) | Hero, architecture diagram, About, tech stack, and contact controls |
+| [src/components/projects](src/components/projects) | Selected projects, carousel controls, archive cards, shared project labels and links |
+| [src/data](src/data) | Projects, contact links, and tech stack entries |
+| [src/styles](src/styles) | Navigation, hero, homepage sections, projects, and motion styles |
+| [public/images](public/images) | Portrait and project screenshots |
 
-## Learn More
+The [root layout](src/app/layout.tsx) imports [globals.css](src/app/globals.css) first, then the feature styles. Edit shared colors, type sizes, and spacing in `:root`. Each feature stylesheet includes its responsive rules.
 
-To learn more about Next.js, take a look at the following resources:
+## Update the portfolio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Projects** — Edit [projects.ts](src/data/projects.ts). Array order controls the [homepage](src/app/page.tsx) carousel and [archive](src/app/projects/page.tsx). Each unique `id` becomes the URL slug for its [detail page](src/app/projects/%5Bslug%5D/page.tsx). Keep published IDs stable.
+- **Screenshots** — Put a 16:9 image in `public/images` and set `image` to its public path, such as `/images/kiri-house.jpg`.
+- **Project links** — Use `githubUrl` for public source code or `liveUrl` for a demo. If both are present, the source link takes priority. The `challenges` array supplies the optional Deployment section.
+- **Tech stack** — Each entry in [stack.ts](src/data/stack.ts) pairs a symbol ID from [marks.svg](public/marks.svg) with a display name. Icon sources are listed in [marks-license.txt](public/marks-license.txt).
+- **Contact** — The sidebar and contact section share [contact.ts](src/data/contact.ts).
+- **Branding** — Keep [icon.svg](src/app/icon.svg), [favicon.ico](src/app/favicon.ico), and the inline [BrandMark](src/components/BrandMark.tsx) in sync. The navbar and loading screen share the inline mark.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Generated files
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js writes build output and caches to `.next/`. npm installs dependencies in `node_modules/`. Both directories are ignored by Git. Keep source files and reusable checks outside these directories.
