@@ -609,8 +609,13 @@ button {
   gap: var(--s4);
 }
 
-.project-card .technologies {
-  margin-top: auto;
+@media (width > 760px) {
+  .project-card {
+    display: grid;
+    /* Align the header, description, technologies, notes and actions across each pair. */
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
 }
 
 .project-link {
@@ -855,6 +860,10 @@ button {
     margin: 0;
   }
 
+  .slide-steps button {
+    min-width: 0;
+  }
+
   .slide-copy .actions {
     gap: var(--s4);
   }
@@ -1091,10 +1100,6 @@ button {
 
 .archive h1, .detail-intro {
   margin-block: var(--s10);
-}
-
-.archive .project-grid {
-  align-items: start;
 }
 
 .project-link .project-meta {

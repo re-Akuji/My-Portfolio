@@ -7,7 +7,8 @@ export type Project = {
   category: string;
   technologies: string[];
   year: number;
-  githubUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   image?: string;
   features: string[];
   implementation: string[];
@@ -42,6 +43,34 @@ export const projects: Project[] = [
       "Laravel sends daily sales totals from up to 90 days of completed transactions to a Python service that uses Darts to forecast revenue.",
     ],
     challenges: [],
+  },
+  {
+    id: "kiri-house",
+    title: "Kiri House — Sample Landing Page",
+    description:
+      "A hospitality landing page concept developed using a custom WordPress theme, showcasing responsive layouts, interactive galleries, theme switching, and a simulated booking experience. Designed as a portfolio demonstration and adapted for static deployment on Vercel.",
+    category: "WordPress Development",
+    technologies: ["WordPress", "PHP", "HTML5", "CSS3", "JavaScript"],
+    year: 2026,
+    liveUrl: "https://kiri-house.vercel.app/",
+    image: "/images/kiri-house.jpg",
+    features: [
+      "Responsive layouts designed for desktop, tablet, and mobile devices.",
+      "Light and dark modes with saved user preferences.",
+      "Interactive image carousel with manual navigation and touch support.",
+      "Expandable photo gallery with keyboard navigation.",
+      "Simulated booking planner with date validation, guest selection, and automatic cost calculations.",
+      "Responsive hamburger navigation with smooth section scrolling.",
+      "Expandable frequently asked questions.",
+    ],
+    implementation: [
+      "Kiri House was developed as a custom WordPress theme using PHP, HTML, CSS, and JavaScript. WordPress block templates and reusable content patterns provide the foundation for managing the landing page and its content.",
+      "CSS custom properties manage the light and dark color schemes, while JavaScript handles theme preferences, responsive navigation, image transitions, and gallery interactions.",
+      "The simulated booking planner validates selected dates, manages guest limits, and calculates estimated accommodation costs directly in the browser without processing actual reservations or payments.",
+    ],
+    challenges: [
+      "The original WordPress implementation was adapted into a standalone static website for deployment on Vercel, preserving its visual design and client-side interactions while removing its dependency on WordPress hosting.",
+    ],
   },
   {
     id: "expense-tracker",

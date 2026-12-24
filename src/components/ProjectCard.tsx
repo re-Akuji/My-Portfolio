@@ -11,6 +11,26 @@ export function Technologies({ project }: { project: Project }) {
   );
 }
 
+export function ProjectExternalLink({ project, primary = false }: { project: Project; primary?: boolean }) {
+  const { githubUrl, liveUrl, title } = project;
+  const href = githubUrl || liveUrl;
+  if (!href) return null;
+
+  const label = githubUrl
+    ? (primary ? "View on GitHub" : "Source")
+    : (primary ? "View Live Demo" : "Live Demo");
+  const ariaLabel = githubUrl && !primary
+    ? `View ${title} source on GitHub`
+    : `${label}: ${title} (new tab)`;
+
+  return (
+    <a className={primary ? "button primary" : "text-link source"} href={href}
+      target="_blank" rel="noopener noreferrer" aria-label={ariaLabel}>
+      <Icon name={githubUrl ? "github" : "external"} /> {label}
+    </a>
+  );
+}
+
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card" id={`project-${project.id}`} aria-labelledby={`${project.id}-title`}>
@@ -42,10 +62,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <Link className="text-link" href={`/projects/${project.id}`} aria-label={`View project: ${project.title}`}>
           View project <Icon name="right" />
         </Link>
-        <a className="text-link source" href={project.githubUrl} target="_blank" rel="noopener noreferrer"
-          aria-label={`View ${project.title} source on GitHub`}>
-          <Icon name="github" /> Source
-        </a>
+        <ProjectExternalLink project={project} />
       </div>
     </article>
   );

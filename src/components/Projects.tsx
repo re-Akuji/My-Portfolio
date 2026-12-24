@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { projects } from "@/data/projects";
 import Icon from "./Icon";
-import { Technologies } from "./ProjectCard";
+import { ProjectExternalLink, Technologies } from "./ProjectCard";
 import ProjectShowcase from "./ProjectShowcase";
 
 export default function Projects() {
@@ -25,9 +25,7 @@ export default function Projects() {
               <Technologies project={project} />
               <div className="actions">
                 <Link className="button primary" href={`/projects/${project.id}`}>View project <Icon name="right" /></Link>
-                <a className="text-link source" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                  <Icon name="github" /> Source
-                </a>
+                <ProjectExternalLink project={project} />
               </div>
             </div>
             <Link className="project-window" href={`/projects/${project.id}`}

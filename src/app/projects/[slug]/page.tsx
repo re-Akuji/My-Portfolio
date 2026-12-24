@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
-import { Technologies } from "@/components/ProjectCard";
+import { ProjectExternalLink, Technologies } from "@/components/ProjectCard";
 import SectionLayout from "@/components/SectionLayout";
 import { getProject, projects } from "@/data/projects";
 
@@ -42,9 +42,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <h1>{project.title}</h1>
             <p>{project.description}</p>
             <Technologies project={project} />
-            <a className="button primary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-              <Icon name="github" /> View on GitHub
-            </a>
+            <ProjectExternalLink project={project} primary />
           </div>
           {project.image && (
             <a href={project.image} target="_blank" rel="noopener noreferrer" className="preview"
